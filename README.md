@@ -11,7 +11,7 @@ This repository is a COMP 523 capstone deliverable. CoRA is a no-code Microsoft 
 - **Copilot Studio is UNC's approved route** for this kind of assistant, so the agent is built there rather than on a separately hosted model or service.
 - **WordPress limits custom backend code.** The One UNC Clinical Research site cannot host a custom server, so the chat is added with Copilot Studio's own website embed inside a no-JavaScript HTML/CSS drawer.
 
-TODO(team): add the source or contact for the approval decision, if it can be cited publicly.
+Approved by coach and clients (ease of updating/management beyond this semester for non-technical users).
 
 ## Repository map
 
