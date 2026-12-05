@@ -1,0 +1,138 @@
+/*
+  Purpose: Styles for the "Ask CoRA" drawer (web/chat-drawer.html).
+  Last updated: 2026-12-05
+
+  Where it lives: Appearance > Customize > Additional CSS, after the site's
+  existing CSS. Paste from the BEGIN line to the END line.
+  - Tab: vertical navy button on the right edge; label switches between
+    "Ask CoRA" and "Close".
+  - Panel: full-height 380px slide-out (full width on phones), offset for the
+    WordPress admin bar.
+  - z-index values sit above the theme's sticky header and overlays.
+  - @starting-style gives the slide-in animation; browsers without it simply
+    open the panel without animating.
+*/
+
+/* === BEGIN CoRA drawer v1.2 (COMP 523, Nov 2026). Markup lives in the Footer Text widget. Remove this whole block to uninstall. Do not use the greater-than child selector here: this network escapes it and drops the rule. === */
+.cora-drawer .cora-drawer__tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 10000001;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  background: #13294B;
+  color: #fff;
+  font-family: Poppins, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  padding: 18px 11px;
+  border-radius: 8px 0 0 8px;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+.cora-drawer .cora-drawer__tab::-webkit-details-marker { display: none; }
+.cora-drawer .cora-drawer__tab::marker { content: ""; }
+.cora-drawer .cora-drawer__tab:hover { background: #0D75B1; }
+.cora-drawer .cora-drawer__tab:focus-visible { outline: 3px solid #4B9CD3; outline-offset: 2px; }
+.cora-drawer .cora-drawer__close-label { display: none; }
+.cora-drawer[open] .cora-drawer__open-label { display: none; }
+.cora-drawer[open] .cora-drawer__close-label { display: inline; }
+.cora-drawer[open] .cora-drawer__tab { right: 380px; }
+
+.cora-drawer .cora-drawer__panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 100vw;
+  z-index: 10000000;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #c9ced6;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease-out;
+}
+@starting-style {
+  .cora-drawer[open] .cora-drawer__panel { transform: translateX(100%); }
+}
+.cora-drawer .cora-drawer__header {
+  flex: 0 0 auto;
+  background: #13294B;
+  padding: 14px 18px;
+}
+.cora-drawer .cora-drawer__title {
+  display: block;
+  font-family: Poppins, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+.cora-drawer .cora-drawer__intro {
+  display: block;
+  font-family: Poppins, sans-serif;
+  font-size: 13px;
+  color: #C9D6E8;
+}
+.cora-drawer .cora-drawer__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.cora-drawer .cora-drawer__body p,
+.cora-drawer .cora-drawer__body br { margin: 0; }
+.cora-drawer .cora-drawer__body iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  display: block;
+}
+
+.cora-drawer .cora-drawer__footer {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  background: #F4F8FC;
+  border-top: 1px solid #DDE3EA;
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4F4F4F;
+  text-align: center;
+}
+
+body.admin-bar .cora-drawer .cora-drawer__panel { top: 32px; }
+@media (max-width: 782px) {
+  body.admin-bar .cora-drawer .cora-drawer__panel { top: 46px; }
+}
+@media (max-width: 767px) {
+  .cora-drawer .cora-drawer__tab { font-size: 13px; padding: 14px 9px; }
+  .cora-drawer .cora-drawer__panel { width: 100vw; }
+  .cora-drawer[open] .cora-drawer__tab {
+    top: 12px;
+    right: 12px;
+    transform: none;
+    writing-mode: horizontal-tb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid #fff;
+    box-shadow: none;
+  }
+  body.admin-bar .cora-drawer[open] .cora-drawer__tab { top: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cora-drawer .cora-drawer__panel { transition: none; }
+}
+@media print {
+  .cora-drawer { display: none !important; }
+}
+/* === END CoRA drawer v1.2 === */

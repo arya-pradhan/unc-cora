@@ -1,0 +1,22 @@
+# Purpose: keep raw exports, evaluation output, and local clutter out of the repo.
+# Last updated: 2026-12-04
+
+# Raw Copilot Studio export: contains tenant GUIDs, a Microsoft 365 share link,
+# and the icon. Its content is documented in agent/ and README.md instead.
+CoRA.yaml
+
+# Raw evaluation run: the actualResponse column may contain contact details
+# copied from source pages. docs/testing.md holds the reviewed summary.
+Set_1__Compare_Meaning_-_60.csv
+Set 1_ Compare Meaning - 60.csv
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
