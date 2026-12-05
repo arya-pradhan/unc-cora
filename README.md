@@ -88,13 +88,6 @@ See [docs/testing.md](docs/testing.md) for the evaluation run (14 of 18 passed),
 - The **knowledge source websites** are owned and maintained by UNC offices (one is the federal eCFR). CoRA reads them; this team did not write them.
 - This team authored the instructions, greeting, skills, knowledge-source selection, the chat drawer HTML and CSS, and documentation.
 
-## Credits
-
-COMP 523, UNC-Chapel Hill. Client: UNC Office of Clinical Research Support and Operations.
-
-- TODO(team): team member names and roles
-- TODO(team): client contact and course mentor, if they agree to be named
-
 ## Known limitations
 
 - **Website knowledge sources only.** CoRA has no uploaded documents, SharePoint, or databases; PDFs or pages not reachable from the configured sites may not be found.
